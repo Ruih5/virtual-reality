@@ -11,18 +11,32 @@
 */
 
 let maze = [
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
+  /*"xxxxxxxxxxxxxxxxxxxxxx---xxxxxxxx",
+  "x-----------x--------x----------x",
+  "x-----------x--xxxxxxx----------x",
+  "x---xxxxxxxxx--------x----xxxxxxx",
+  "x---x----------xxxxxxxx---------x",
+  "x--------------xxxx---xxxxxx----x",
+  "x---xxxxxxxxx-x--x-----x--------x",
+  "x---x--------xx------x---xxxxx--x",
+  "x---------xxx----x---xx---------x",
+  "x--xxxxx----xxxxxx---xxxxxxxx---x",
+  "x--x----------------------------x",
+  "x--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+];
+*/
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx-x",
+  "x----------------------xxx---xx",
+  "x---x----xxxx-----------x---x-x",
+  "x--xxx-xxx--xxxx--x-----x--x--x",
+  "x---x----------x--xx----xxxx-xx",
+  "x-xxxxx--xxx------------------x",
+  "x-x-x-x--x------x-----xxxxx----x",
+  "x---x----x-----x----x---x-----x",
+  "xx--xxxxx---x--x--xxx---xxx---x",
+  "x--xx-------x-------xxxxx---xxx",
+  "x-------x------x--------------x",
+  "x-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
 /* Challenge 2
@@ -34,6 +48,23 @@ let scene;
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   for(let r = 0; r < maze.length; r++){
+    let row = maze[r];
+    let cols = row.split("");
+    for(let c = 0; c < cols.length; c++){
+      if(cols[c] == "x"){
+        new Wall(c,1,r)
+      }
+      else if(cols[c] == "T"){
+        new Tree(c,1,r);
+      }else if(cols[c]=="o"){
+        new Rock(c,1,r)
+      }
+    }
+    
+  }
+
+
+
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
     */ 
@@ -41,6 +72,4 @@ window.addEventListener("DOMContentLoaded",function() {
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
     */
-  }
-
 })

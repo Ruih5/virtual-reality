@@ -2,8 +2,8 @@ let target;
 
 window.addEventListener("DOMContentLoaded",function() {
   target = document.querySelector("#target");
-  target.a = 0;
-  target.da = -1;
+  target.a = 0.3;
+  target.da = -0.4;
 
   loop();
 })
@@ -11,7 +11,9 @@ window.addEventListener("DOMContentLoaded",function() {
 function loop(){
   target.a += target.da;
 
-  target.setAttribute("rotation",{x:target.a, y:0, z: 0});
+  target.setAttribute("rotation",{x:0, y:target.a, z: 0});
+
+  target.object3D.rotation.x = target.a;
 
   window.requestAnimationFrame( loop );
 }
